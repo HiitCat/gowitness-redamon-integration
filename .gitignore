@@ -1,0 +1,7 @@
+# binaries
+/gowitness-redamon
+/gowitness-redamon.exe
+/dist/
+
+# configuration with keys
+.env

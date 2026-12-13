@@ -1,0 +1,5 @@
+.git
+.env
+/gowitness-redamon
+/gowitness-redamon.exe
+/dist/

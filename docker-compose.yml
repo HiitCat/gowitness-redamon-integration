@@ -1,0 +1,15 @@
+services:
+  gowitness-redamon:
+    build: .
+    image: gowitness-redamon
+    env_file: .env
+    restart: unless-stopped
+    # the host network: gowitness on 127.0.0.1 when it runs on the same host, and
+    # RedAmon through the VPN of the host (NetBird, WireGuard...) with its DNS
+    network_mode: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # a self-signed RedAmon: mount its certificate and set REDAMON_CA_FILE=/certs/redamon.pem
+    # volumes:
+    #   - ./redamon.pem:/certs/redamon.pem:ro

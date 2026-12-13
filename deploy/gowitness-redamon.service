@@ -1,0 +1,49 @@
+# systemd unit for gowitness-redamon, see the README.
+#   install -m 0755 gowitness-redamon /usr/local/bin/
+#   install -d -m 0750 /etc/gowitness-redamon
+#   install -m 0600 .env /etc/gowitness-redamon/env
+#   install -m 0644 deploy/gowitness-redamon.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now gowitness-redamon
+
+[Unit]
+Description=gowitness RedAmon integration: captures the web services found by RedAmon
+Documentation=https://github.com/HiitCat/gowitness-redamon-integration
+Wants=network-online.target
+After=network-online.target gowitness.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/gowitness-redamon
+EnvironmentFile=/etc/gowitness-redamon/env
+Restart=on-failure
+RestartSec=10s
+# exit code 2 is a configuration error: fix the env file rather than restart in a loop
+RestartPreventExitStatus=2
+
+# no state, no files: a throwaway user and a read-only system
+DynamicUser=yes
+NoNewPrivileges=yes
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
